@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Andrea è vecio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080404">
+<meta name="description" content="Andrea compie 50 anni. Quanto conosci la sua vita? Indovina l'anno delle foto.">
+<!-- Anteprima del link in chat (WhatsApp, Telegram…): dopo la pubblicazione
+     sostituisci TUO-UTENTE e TUO-REPO con i tuoi (vedi README, "Anteprima del link") -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrea è vecio">
+<meta property="og:description" content="Andrea compie 50 anni. Quanto conosci la sua vita? Indovina l'anno delle foto.">
+<meta property="og:image" content="https://Jul24byte.github.io/vecio50/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080404'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-size='34' font-weight='900' fill='%23ff2d3a'%3E50%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SCHERMATA INIZIALE ============ -->
+<section id="intro" class="screen">
+  <div class="intro-corpo">
+    <div class="cinquanta" aria-hidden="true">50</div>
+    <h1 id="iTitolo"></h1>
+    <p id="iTesto" class="lead blocchi"></p>
+    <ol id="iRegole" class="regole"></ol>
+  </div>
+  <div class="intro-azioni">
+    <label id="nomeBox" class="nome">
+      <span class="sr-only">Il tuo nome</span>
+      <input id="nome" maxlength="20" placeholder="Il tuo nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" spellcheck="false">
+    </label>
+    <p id="nomeErr" class="errore" hidden>Scrivi il tuo nome per entrare in classifica.</p>
+    <button id="inizia" class="cta" disabled>Carico le foto…</button>
+  </div>
+</section>
+
+<!-- ============ GIOCO ============ -->
+<section id="gioco" class="screen">
+  <header class="top">
+    <p class="conta" id="conta"></p>
+    <div id="scrigno" class="scrigno" role="img" aria-label="Scrigno dei punti"></div>
+  </header>
+  <div class="avanz"><i id="avanzFill"></i></div>
+  <div class="palco">
+    <div class="cornice" id="cornice" role="button" tabindex="0" aria-label="Apri la foto a tutto schermo"><img class="sfoc" id="gSfondo" alt=""><img class="ft" id="gFoto" alt="Foto da indovinare">
+      <span class="cornice-apri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg></span></div>
+  </div>
+  <div class="anno" id="annoVal" aria-hidden="true"></div>
+  <div id="barra"></div>
+  <div class="comandi">
+    <button id="meno" class="tasto" aria-label="Un anno prima">−1</button>
+    <button id="piu" class="tasto" aria-label="Un anno dopo">+1</button>
+    <button id="conferma" class="cta" disabled>Conferma</button>
+  </div>
+</section>
+
+<!-- ============ RIVELAZIONE: foto e barra ingrandite, poi dedica ============ -->
+<section id="rivela" class="rivela" aria-live="polite">
+  <div class="rv-velo" id="rvVelo"></div>
+  <div class="rv-foto" id="rvFoto"><img class="sfoc" id="rvSfondo" alt=""><img class="ft" id="rvImg" alt=""></div>
+  <div class="rv-sotto" id="rvSotto">
+    <div class="rv-zona">
+      <div class="rv-barra" id="rvBarra"></div>
+      <div class="rv-dedica" id="rvDedica"></div>
+    </div>
+    <button id="avanti" class="cta">Prossima foto →</button>
+  </div>
+</section>
+
+<!-- ============ FOTO DEL GIOCO A TUTTO SCHERMO (si apre toccando la foto) ============ -->
+<div id="zoom" class="zoom" hidden>
+  <div class="zoom-velo" id="zoomVelo"></div>
+  <div class="zoom-foto" id="zoomFoto"><img id="zoomImg" alt="Foto da indovinare, a tutto schermo"></div>
+  <button id="zoomX" class="zoom-x" aria-label="Chiudi la foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<!-- ============ FINE ============ -->
+<section id="fine" class="screen">
+  <div class="risultato">
+    <div class="scrigno grande aperto" aria-hidden="true"></div>
+    <p class="etich">Il tuo punteggio</p>
+    <p class="totale" id="totale">0</p>
+    <p class="su" id="suMax"></p>
+  </div>
+
+  <section class="blocco saluto" id="fineBlocco" hidden><p id="fineTesto" class="blocchi"></p></section>
+
+  <section class="blocco">
+    <div class="blocco-top"><h2>Classifica</h2><button id="aggiorna" class="tasto piccolo">Aggiorna</button></div>
+    <p id="clStato" class="stato" aria-live="polite"></p>
+    <ol id="classifica" class="classifica"></ol>
+  </section>
+
+  <section class="blocco">
+    <h2>Le foto</h2>
+    <div class="griglia" id="griglia"></div>
+  </section>
+</section>
+
+<!-- ============ FOTO A TUTTO SCHERMO (dalla griglia) ============ -->
+<div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Foto ingrandita" hidden>
+  <div class="lb-fondo" id="lbFondo"></div>
+  <p class="lb-conta" id="lbConta"></p>
+  <div class="lb-foto" id="lbFoto"><img id="lbImg" alt=""></div>
+  <div class="lb-testo" id="lbTesto"><p class="lb-anno" id="lbAnno"></p><div class="lb-dedica" id="lbDedica"></div></div>
+  <button id="lbX" class="lb-x" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<div id="sonda" aria-hidden="true"></div>
+
+<script src="dati.js"></script>
+<script src="classifica.js"></script>
+<script src="andre.js"></script>
+</body>
+</html>
